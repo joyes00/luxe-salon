@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe Salon - Shillong | Hair & Beauty Services</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #2d1b3d;
+      --secondary: #c4a574;
+      --accent: #f5f3f0;
+      --text-dark: #1a1a1a;
+      --text-light: #666;
+      --border: #e0e0e0;
+      --success: #4caf50;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: #fafafa;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #3d2b4d 100%);
+      color: white;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--secondary);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .cta-btn {
+      background: var(--secondary);
+      color: var(--primary);
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      background: #d4b584;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #3d2b4d 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #ddd;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #d4b584;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 20px;
+    }
+
+    section h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    section > .container > p {
+      color: var(--text-light);
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    /* Service Categories */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .service-category {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+
+    .service-category:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transform: translateY(-4px);
+    }
+
+    .service-category h3 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .service-item:last-child {
+      border-bottom: none;
+    }
+
+    .service-name {
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .service-price {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Booking Section */
+    #booking {
+      background: var(--accent);
+    }
+
+    .booking-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-top: 40px;
+    }
+
+    .booking-form {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(196, 165, 116, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .required {
+      color: #e74c3c;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--secondary);
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .form-submit:hover {
+      background: #d4b584;
+      transform: translateY(-2px);
+    }
+
+    .form-message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+    }
+
+    .form-message.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+
+    .form-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+
+    .booking-info {
+      background: white;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    .booking-info h3 {
+      color: var(--primary);
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .info-item {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .info-content {
+      color: var(--text-light);
+      font-size: 14px;
+    }
+
+    .whatsapp-link {
+      display: inline-block;
+      background: #25d366;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .whatsapp-link:hover {
+      background: #1eac5e;
+    }
+
+    /* About Section */
+    #about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      color: var(--primary);
+      font-size: 24px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .about-text p {
+      color: var(--text-light);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .about-list li {
+      padding: 8px 0;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+    }
+
+    .about-list li:before {
+      content: "✓";
+      color: var(--secondary);
+      font-weight: 700;
+      margin-right: 10px;
+      font-size: 18px;
+    }
+
+    .about-image {
+      background: linear-gradient(135deg, var(--primary) 0%, #3d2b4d 100%);
+      border-radius: 12px;
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+
+    .about-image p {
+      font-size: 48px;
+      opacity: 0.3;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: var(--primary);
+      color: white;
+    }
+
+    #contact h2 {
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.08);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-card h3 {
+      color: var(--secondary);
+      font-size: 18px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .contact-card p {
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact-card a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .contact-card a:hover {
+      color: #d4b584;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #999;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .booking-container {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      section h2 {
+        font-size: 28px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 40px 20px;
+      }
+
+      header .container {
+        padding: 10px 16px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">✨ Luxe Salon</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+        <button class="cta-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Your Beauty, Our Passion</h1>
+      <p>Premium salon services in the heart of Shillong. Experience luxury grooming and beauty care with our expert team.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <h2>Our Services</h2>
+      <p>Explore our comprehensive range of beauty and grooming services with transparent pricing.</p>
+
+      <div class="services-grid">
+        <!-- Hair Services -->
+        <div class="service-category">
+          <h3>✂️ Hair Services</h3>
+          <div class="service-item">
+            <span class="service-name">Men's Haircut</span>
+            <span class="service-price">₹500</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Women's Haircut</span>
+            <span class="service-price">₹800</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Hair Coloring</span>
+            <span class="service-price">₹1,500</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Deep Conditioning</span>
+            <span class="service-price">₹5,000</span>
+          </div>
+        </div>
+
+        <!-- Nail Services -->
+        <div class="service-category">
+          <h3>💅 Nail Services</h3>
+          <div class="service-item">
+            <span class="service-name">Manicure</span>
+            <span class="service-price">₹400</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Pedicure</span>
+            <span class="service-price">₹500</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Gel Nails</span>
+            <span class="service-price">₹600</span>
+          </div>
+        </div>
+
+        <!-- Beauty & Wellness -->
+        <div class="service-category">
+          <h3>💆 Beauty & Wellness</h3>
+          <div class="service-item">
+            <span class="service-name">Facial Treatment</span>
+            <span class="service-price">₹1,000</span>
+          </div>
+          <div class="service-item">
+            <span class="service-name">Full Body Massage</span>
+            <span class="service-price">₹3,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About Luxe Salon</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>Experience Luxury Grooming</h3>
+          <p>At Luxe Salon, we believe that self-care is essential. Our team of experienced professionals is dedicated to providing you with the highest quality beauty and grooming services in a relaxing and welcoming environment.</p>
+          <p>Whether you're looking for a fresh cut, a complete makeover, or a rejuvenating wellness treatment, we have the expertise to make you look and feel your best.</p>
+          <ul class="about-list">
+            <li>Expert and certified professionals</li>
+            <li>Premium quality products and treatments</li>
+            <li>Clean and hygienic environment</li>
+            <li>Personalized service experience</li>
+            <li>Convenient online booking</li>
+          </ul>
+        </div>
+        <div class="about-image">
+          <p>💇‍♀️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section id="booking">
+    <div class="container">
+      <h2>Book Your Appointment</h2>
+      <p>Choose your preferred service, date, and time. We'll confirm your booking and send you a reminder.</p>
+
+      <div class="booking-container">
+        <div class="booking-form">
+          <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 20px; font-weight: 600;">Book Online</h3>
+          <form id="bookingForm" onsubmit="handleBooking(event)">
+            <div class="form-group">
+              <label for="name">Full Name <span class="required">*</span></label>
+              <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="Your phone number">
+            </div>
+
+            <div class="form-group">
+              <label for="service">Select Service <span class="required">*</span></label>
+              <select id="service" name="service" required>
+                <option value="">Choose a service</option>
+                <optgroup label="Hair Services">
+                  <option value="Men's Haircut - ₹500">Men's Haircut - ₹500</option>
+                  <option value="Women's Haircut - ₹800">Women's Haircut - ₹800</option>
+                  <option value="Hair Coloring - ₹1,500">Hair Coloring - ₹1,500</option>
+                  <option value="Deep Conditioning - ₹5,000">Deep Conditioning - ₹5,000</option>
+                </optgroup>
+                <optgroup label="Nail Services">
+                  <option value="Manicure - ₹400">Manicure - ₹400</option>
+                  <option value="Pedicure - ₹500">Pedicure - ₹500</option>
+                  <option value="Gel Nails - ₹600">Gel Nails - ₹600</option>
+                </optgroup>
+                <optgroup label="Beauty & Wellness">
+                  <option value="Facial Treatment - ₹1,000">Facial Treatment - ₹1,000</option>
+                  <option value="Full Body Massage - ₹3,000">Full Body Massage - ₹3,000</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div class="form-group">
+                <label for="date">Preferred Date <span class="required">*</span></label>
+                <input type="date" id="date" name="date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="time">Preferred Time <span class="required">*</span></label>
+                <input type="time" id="time" name="time" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Additional Notes (Optional)</label>
+              <textarea id="notes" name="notes" placeholder="Any special requests or preferences?"></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Confirm Booking</button>
+            <div id="formMessage" class="form-message"></div>
+          </form>
+        </div>
+
+        <div class="booking-info">
+          <h3>Booking Information</h3>
+
+          <div class="info-item">
+            <div class="info-label">📍 Location</div>
+            <div class="info-content">Laitumkrah, Shillong-793002, India</div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">📞 Phone</div>
+            <div class="info-content">
+              <a href="tel:+919806745321" style="color: inherit; text-decoration: none;">+91 9806745321</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">⏰ Operating Hours</div>
+            <div class="info-content">
+              Monday - Sunday<br>
+              9:00 AM - 8:00 PM<br>
+              <small style="color: #999;">Closed on public holidays</small>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">💬 Quick Booking</div>
+            <div class="info-content">
+              Send your booking request directly via WhatsApp for faster confirmation.
+              <a href="https://wa.me/919806745321?text=Hi%20Luxe%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment" class="whatsapp-link" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-label">✅ What to Expect</div>
+            <div class="info-content">
+              • Instant booking confirmation<br>
+              • SMS/WhatsApp reminder 24 hours before<br>
+              • Friendly and professional service<br>
+              • Premium quality products
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>Have questions? We're here to help and would love to hear from you.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>📍 Address</h3>
+          <p>Laitumkrah<br>Shillong - 793002<br>Meghalaya, India</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>📞 Phone</h3>
+          <p><a href="tel:+919806745321">+91 9806745321</a></p>
+          <p style="margin-top: 10px; font-size: 12px; color: #999;">Available for calls & WhatsApp</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>🕐 Hours</h3>
+          <p>Monday - Sunday<br>9:00 AM - 8:00 PM<br><small style="color: #999;">Closed on public holidays</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Luxe Salon, Shillong. All rights reserved. | <a href="#" style="color: #999; text-decoration: none;">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    // Set minimum date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    // Handle booking form submission
+    function handleBooking(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const messageEl = document.getElementById('formMessage');
+
+      // Validation
+      if (!name || !phone || !service || !date || !time) {
+        messageEl.textContent = 'Please fill in all required fields.';
+        messageEl.classList.remove('success');
+        messageEl.classList.add('error');
+        return;
+      }
+
+      // Format phone number (basic validation)
+      if (!/^[0-9]{10,}$/.test(phone.replace(/[^0-9]/g, ''))) {
+        messageEl.textContent = 'Please enter a valid phone number.';
+        messageEl.classList.remove('success');
+        messageEl.classList.add('error');
+        return;
+      }
+
+      // Create WhatsApp message
+      const bookingMessage = `Hi Luxe Salon,
+
+I would like to book an appointment with the following details:
+
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Date: ${date}
+Time: ${time}
+${notes ? `Notes: ${notes}` : ''}
+
+Please confirm my booking. Thank you!`;
+
+      const whatsappUrl = `https://wa.me/919806745321?text=${encodeURIComponent(bookingMessage)}`;
+
+      // Show success message
+      messageEl.textContent = 'Opening WhatsApp to complete your booking...';
+      messageEl.classList.remove('error');
+      messageEl.classList.add('success');
+
+      // Open WhatsApp
+      setTimeout(() => {
+        window.open(whatsappUrl, '_blank');
+      }, 500);
+
+      // Reset form after 2 seconds
+      setTimeout(() => {
+        document.getElementById('bookingForm').reset();
+        messageEl.classList.remove('success');
+        messageEl.textContent = '';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
